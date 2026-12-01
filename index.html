@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ErgoSense AI | Monitor de Ergonomía</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+    <main class="dashboard">
+
+        <header>
+            <div class="tag">LABORATORIO 08 · MACHINE LEARNING</div>
+            <h1>ErgoSense<span> AI</span></h1>
+            <p>Monitor inteligente de ergonomía en tiempo real</p>
+        </header>
+
+        <div class="layout">
+
+            <section class="panel">
+
+                <div class="panel-header">
+                    <h2>Monitoreo corporal</h2>
+                    <span id="conexion" class="status">Inactivo</span>
+                </div>
+
+                <div class="camera">
+                    <canvas id="canvas" width="400" height="400"></canvas>
+
+                    <div id="placeholder">
+                        <span>◎</span>
+                        <p>Inicia el monitoreo</p>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btnIniciar">Iniciar monitoreo</button>
+                    <button id="btnDetener" disabled>Detener</button>
+                </div>
+
+                <p id="mensaje"></p>
+
+            </section>
+
+            <section class="results">
+
+                <div class="panel">
+                    <small>ESTADO ACTUAL</small>
+
+                    <div class="state-layout">
+
+                        <div class="semaforo">
+                            <div id="luzRoja" class="luz roja"></div>
+                            <div id="luzAmarilla" class="luz amarilla"></div>
+                            <div id="luzVerde" class="luz verde"></div>
+                        </div>
+
+                        <div class="state-info">
+                            <h2 id="estado">En espera</h2>
+                            <p id="confianza">Sin predicciones</p>
+                            <p id="temporizador"></p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Probabilidades del modelo</h2>
+                    <div id="metricas"></div>
+                </div>
+
+                <div class="statistics">
+
+                    <div class="panel">
+                        <small>ALERTAS REGISTRADAS</small>
+                        <h3 id="contadorAlertas">0</h3>
+                        <button id="btnReiniciar">Reiniciar contador</button>
+                    </div>
+
+                    <div class="panel">
+                        <small>ALERTA SONORA</small>
+
+                        <label class="voice">
+                            <input type="checkbox" id="alertaVoz" checked>
+                            Alerta por voz
+                        </label>
+
+                        <p class="description">
+                            Activación después de 3 segundos.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+        </div>
+
+        <div class="training">
+            <div class="panel">
+                <small>CLASES</small>
+                <h3>03</h3>
+            </div>
+            <div class="panel">
+                <small>MUESTRAS</small>
+                <h3>240</h3>
+            </div>
+            <div class="panel">
+                <small>ÉPOCAS</small>
+                <h3>50</h3>
+            </div>
+            <div class="panel">
+                <small>UMBRAL</small>
+                <h3>80%</h3>
+            </div>
+        </div>
+
+        <footer>
+            <p>PoseNet · TensorFlow.js · Teachable Machine</p>
+            <p>Procesamiento local · Prototipo educativo</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
